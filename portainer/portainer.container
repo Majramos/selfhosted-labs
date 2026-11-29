@@ -1,19 +1,27 @@
 [Unit]
 Description=Portainer Quadlet - container management
+StartLimitIntervalSec=120
+StartLimitBurst=5
 
 [Container]
 ContainerName=portainer-quadlet
-Image=docker.io/portainer/portainer-ce:2.21.4
+Image=docker.io/portainer/portainer-ce:2.33.6
+
 PodmanArgs=--privileged
 Exec=-H unix:///var/run/docker.sock --base-url="/portainer" --http-enabled
+
+Network=reverse_proxy_caddy.network
 PublishPort=9000:9000
+
 Volume=/opt/containers/portainer/data:/data:Z
 Volume=/run/user/1000/podman/podman.sock:/var/run/docker.sock:Z
-Network=reverse_proxy_caddy.network
 
 [Service]
-Restart=always
+Restart=on-failure
+RestartSec=10
 TimeoutStartSec=900
+TimeoutStopSec=30
+ExecStartPre=/usr/bin/sleep 10
 
 [Install]
 WantedBy=multi-user.target default.target
