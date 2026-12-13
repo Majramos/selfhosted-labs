@@ -1,0 +1,25 @@
+[Unit]
+Description=Tandoor Recipes Database
+Wants=network-online.target
+After=network-online.target local-fs.target
+
+[Container]
+ContainerName=tandoor_db
+Image=docker.io/postgres:16-alpine
+Timezone=Europe/Lisbon
+
+EnvironmentFile=%h/containers/tandoor/.env
+
+HostName=tandoor_db
+Network=reverseproxy.network
+
+Volume=%h/volumes/tandoor/data/postgresql:/var/lib/postgresql/data:rw,Z
+
+[Service]
+Restart=unless-stopped
+TimeoutStartSec=900
+StandardOutput=journal
+StandardError=journal
+
+# [Install]
+# WantedBy=multi-user.target default.target

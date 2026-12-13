@@ -1,0 +1,6 @@
+[Unit]
+Description=Tandoor Staticfiles Volume
+
+[Volume]
+Label=app=tandoor-staticfiles
+VolumeName=tandoor-staticfiles

@@ -1,0 +1,28 @@
+[Unit]
+Description=Tandoor Recipes
+Wants=network-online.target
+After=network-online.target local-fs.target tandoor_db.service
+Requires=tandoor_db.service
+
+[Container]
+ContainerName=tandoor_web
+Image=docker.io/vabene1111/recipes:2.4.2
+Timezone=Europe/Lisbon
+
+EnvironmentFile=%h/containers/tandoor/.env
+
+HostName=tandoor_web
+Network=reverseproxy.network
+PublishPort=7777:80
+
+Volume=%h/volumes/tandoor/data/mediafiles:/opt/recipes/mediafiles:rw,Z
+Volume=tandoor_staticfiles.volume:/opt/recipes/staticfiles
+
+[Service]
+Restart=unless-stopped
+TimeoutStartSec=900
+StandardOutput=journal
+StandardError=journal
+
+# [Install]
+# WantedBy=multi-user.target default.target
